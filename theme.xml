@@ -14,11 +14,21 @@
   <b:if cond='data:blog.metaDescription'>
     <meta expr:content='data:blog.metaDescription' name='description'/>
   </b:if>
-  <meta content='website' property='og:type'/>
+  <b:if cond='data:blog.pageType == &quot;item&quot;'>
+    <meta content='article' property='og:type'/>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+  </b:if>
   <meta expr:content='data:blog.title' property='og:site_name'/>
   <meta expr:content='data:blog.pageTitle' property='og:title'/>
+  <meta expr:content='data:blog.url' property='og:url'/>
   <b:if cond='data:blog.metaDescription'>
     <meta expr:content='data:blog.metaDescription' property='og:description'/>
+  </b:if>
+  <meta content='summary' name='twitter:card'/>
+  <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+  <b:if cond='data:blog.metaDescription'>
+    <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
   </b:if>
   <b:skin><![CDATA[
 /* Sane3 Almostimkan — responsive RTL Blogger theme */
@@ -78,6 +88,13 @@ button,input{font:inherit}
 /* Ramadan, prayer and ad-area components */
 .tool-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:0 0 18px}
 .tool-card h2{font-size:17px;color:var(--navy);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold-soft)}
+.dhikr-card{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dhikr-copy{min-width:0}
+.dhikr-text{font-size:20px;font-weight:700;color:var(--navy);margin:5px 0 10px}
+.dhikr-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dhikr-actions button{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:8px 14px;cursor:pointer}
+.dhikr-actions button:hover{background:var(--navy-2)}
+.dhikr-status{font-size:12px;color:var(--muted);margin:8px 0 0}
 .ramadan-card{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#172a49,#29466b);color:#fff}
 .ramadan-card h2{color:var(--gold-soft);border-color:rgba(242,223,178,.35)}
 .ramadan-card p{margin:0;color:#e5eaf2;font-size:14px}
@@ -94,7 +111,8 @@ button,input{font:inherit}
 .prayer-time small{font-size:11px;color:var(--muted)}
 .tool-status{font-size:12px;color:var(--muted);margin:9px 0 0}
 .ad-slot{min-height:80px;margin:16px auto;padding:10px;border:1px dashed #cbd2dc;border-radius:12px;text-align:center;color:var(--muted);font-size:12px}
-.ad-slot:empty{display:none}\n.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ad-slot:empty{display:none}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:720px){.ramadan-card{display:block}.countdown{margin-top:14px}.countdown span{flex:1;min-width:48px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -142,6 +160,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <section class='tool-card ramadan-card' aria-labelledby='ramadan-title'>
       <div><h2 id='ramadan-title'>العد التنازلي لرمضان</h2><p id='ramadan-message' aria-live='polite'>جارٍ تحديد بداية رمضان حسب التقويم الهجري…</p></div>
       <div class='countdown' id='ramadan-countdown' aria-label='الوقت المتبقي لرمضان'><span><b>--</b><small>يوم</small></span><span><b>--</b><small>ساعة</small></span><span><b>--</b><small>دقيقة</small></span><span><b>--</b><small>ثانية</small></span></div>
+    </section>
+    <section class='tool-card dhikr-card' aria-labelledby='dhikr-title'>
+      <div class='dhikr-copy'>
+        <h2 id='dhikr-title'>ذكر اليوم</h2>
+        <p class='dhikr-text' id='dhikr-text' aria-live='polite'>سبحان الله وبحمده</p>
+        <p class='tool-status' id='dhikr-status'>أذكار قصيرة للتذكير اليومي.</p>
+      </div>
+      <div class='dhikr-actions'>
+        <button id='next-dhikr' type='button'>ذكر آخر</button>
+        <button id='copy-dhikr' type='button'>نسخ الذكر</button>
+      </div>
     </section>
     <b:section id='ad-top' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
 
@@ -209,7 +238,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       if(!prayerGrid||!prayerStatus)return;
       prayerGrid.textContent='جارٍ تحميل المواقيت…';
       prayerStatus.textContent='جارٍ جلب مواقيت الصلاة لمدينة '+city+'…';
-      var now=new Date();\n      var date=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');\n      var url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
+      var now=new Date();
+      var date=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');
+      var url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
       fetch(url).then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(payload){
         if(!payload||payload.code!==200||!payload.data||!payload.data.timings)throw new Error('data');
         var timings=payload.data.timings;
@@ -231,6 +262,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     if(prayerForm){
       prayerForm.addEventListener('submit',function(e){e.preventDefault();var input=document.getElementById('prayer-city');var city=input&&input.value.trim();if(city)loadPrayerTimes(city);});
       loadPrayerTimes('Aden');
+    }
+
+    var dhikrItems=['سبحان الله وبحمده','الحمد لله','سبحان الله','لا إله إلا الله','الله أكبر','أستغفر الله'];
+    var dhikrIndex=0;
+    var dhikrText=document.getElementById('dhikr-text');
+    var dhikrStatus=document.getElementById('dhikr-status');
+    var nextDhikr=document.getElementById('next-dhikr');
+    var copyDhikr=document.getElementById('copy-dhikr');
+    if(nextDhikr&&dhikrText){
+      nextDhikr.addEventListener('click',function(){
+        dhikrIndex=(dhikrIndex+1)%dhikrItems.length;
+        dhikrText.textContent=dhikrItems[dhikrIndex];
+        if(dhikrStatus)dhikrStatus.textContent='ذكر '+(dhikrIndex+1)+' من '+dhikrItems.length;
+      });
+    }
+    if(copyDhikr&&dhikrText){
+      copyDhikr.addEventListener('click',function(){
+        var value=dhikrText.textContent;
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(value).then(function(){
+            if(dhikrStatus)dhikrStatus.textContent='تم نسخ الذكر.';
+          }).catch(function(){
+            if(dhikrStatus)dhikrStatus.textContent='تعذر النسخ تلقائياً؛ يمكنك تحديد النص ونسخه.';
+          });
+        }else if(dhikrStatus){
+          dhikrStatus.textContent='يمكنك تحديد الذكر ونسخه يدوياً.';
+        }
+      });
     }
 
     var countdown=document.getElementById('ramadan-countdown');
