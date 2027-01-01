@@ -1406,6 +1406,15 @@ span.bt-text{left:0;right:0;}
 
 /* NASSER template refinement: accessibility, responsive media and mobile reading */
 html{scroll-behavior:smooth;}
+*{min-width:0;}
+.container,.outer-container,#center-container,#feed-view,#sidebar-container{max-width:100%;}
+.post-body p,.post-body li,.post-body h1,.post-body h2,.post-body h3,.post-body h4{overflow-wrap:anywhere;}
+.post-body iframe,.post-body video,.post-body embed,.post-body object{max-width:100%!important;}
+.post-body figure,.separator{max-width:100%;overflow:hidden;}
+pre,code,kbd,samp{white-space:pre-wrap;overflow-wrap:anywhere;}
+table{inline-size:100%;max-width:100%;}
+button,[role="button"],a{cursor:pointer;}
+button:disabled,a[aria-disabled="true"]{cursor:not-allowed;opacity:.65;}
 @media print{
   #Super-MenuTested,#top-bar,#menu-space,#sidebar-container,.share-runs,.feed-share,.backTop,.comments-section{display:none!important;}
   #outer-wrapper,#center-container,.container,.outer-container,#feed-view{width:100%!important;max-width:none!important;overflow:visible!important;}

@@ -45,3 +45,20 @@ if not (native_lazy_marker and decoding_marker):
 
 known_comment_duplicate = duplicate_section_ids == ["comments"]
 print(f"KNOWN_COMMENTS_SECTION_DUPLICATE={known_comment_duplicate}")
+
+secret_patterns = ("api_key=", "api-key=", "password=", "client_secret=", "access_token=")
+secret_hits = [name for name in secret_patterns if name in source.lower()]
+print(f"POTENTIAL_SECRET_MARKERS={secret_hits}")
+if secret_hits:
+    raise SystemExit("FAIL: potential secret markers found")
+
+mixed_content_hits = ["http://" + host for host in ("fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com") if "http://" + host in source]
+print(f"MIXED_CONTENT_MARKERS={mixed_content_hits}")
+if mixed_content_hits:
+    raise SystemExit("FAIL: mixed-content markers found")
+
+safe_media_markers = ("max-width:100%", "overflow-x:auto", "overflow-wrap:anywhere")
+missing_media_markers = [name for name in safe_media_markers if name not in source]
+print(f"MISSING_SAFE_MEDIA_MARKERS={missing_media_markers}")
+if missing_media_markers:
+    raise SystemExit("FAIL: safe media markers missing")
