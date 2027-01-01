@@ -195,7 +195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <button id='copy-dhikr' type='button'>نسخ الذكر</button>
       </div>
     </section>
-    <b:section id='ad-top' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
+    <b:section id='adtop' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
 
     <div class='content-grid'>
       <section class='main-column' aria-label='المقالات'>
@@ -220,7 +220,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           <div class='prayer-grid' id='prayer-times' aria-live='polite'><div class='prayer-time'>جارٍ التحميل…</div></div>
           <p class='tool-status' id='prayer-status'>المصدر: خدمة AlAdhan. تحقق من التوقيت المحلي للمدينة.</p>
         </section>
-        <b:section id='ad-sidebar' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
+        <b:section id='adsidebar' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
       </aside>
     </div>
 
@@ -228,11 +228,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <h2 class='panel-title'>اكتشف المزيد</h2>
       <b:section id='discovery' maxwidgets='4' showaddelement='yes'/>
     </section>
-    <b:section id='ad-before-footer' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
+    <b:section id='adbeforefooter' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
     <section id='footer-widgets' aria-label='روابط ومعلومات'>
-      <b:section id='footer-one' maxwidgets='2' showaddelement='yes'/>
-      <b:section id='footer-two' maxwidgets='2' showaddelement='yes'/>
-      <b:section id='footer-three' maxwidgets='2' showaddelement='yes'/>
+      <b:section id='footerone' maxwidgets='2' showaddelement='yes'/>
+      <b:section id='footertwo' maxwidgets='2' showaddelement='yes'/>
+      <b:section id='footerthree' maxwidgets='2' showaddelement='yes'/>
     </section>
   </main>
 
@@ -248,7 +248,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           <a href='/p/contact.html'>اتصل بنا</a>
           <a href='/p/privacy-policy.html'>سياسة الخصوصية</a>
         </nav>
-        <b:section id='social-links' class='social-links' maxwidgets='1' showaddelement='yes'/>
+        <b:section id='sociallinks' class='social-links' maxwidgets='1' showaddelement='yes'/>
       </div>
     </div>
   </footer>
