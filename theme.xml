@@ -74,6 +74,29 @@ button,input{font:inherit}
 .footer-brand{font-weight:bold;color:var(--gold-soft)}
 .footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}
 .copyright{font-size:12px;color:#b8c2d2;margin-top:10px}
+
+/* Ramadan, prayer and ad-area components */
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:0 0 18px}
+.tool-card h2{font-size:17px;color:var(--navy);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold-soft)}
+.ramadan-card{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#172a49,#29466b);color:#fff}
+.ramadan-card h2{color:var(--gold-soft);border-color:rgba(242,223,178,.35)}
+.ramadan-card p{margin:0;color:#e5eaf2;font-size:14px}
+.countdown{display:flex;gap:8px;flex-wrap:wrap}
+.countdown span{min-width:54px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:6px}
+.countdown b{display:block;color:var(--gold-soft);font-size:20px;line-height:1.4}
+.countdown small{font-size:11px;color:#e5eaf2}
+.prayer-city-form{display:flex;gap:7px;margin:0 0 12px}
+.prayer-city-form input{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.prayer-city-form button{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:8px 12px;cursor:pointer}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.prayer-time{background:var(--paper);border-radius:10px;text-align:center;padding:7px 3px}
+.prayer-time b{display:block;color:var(--navy);font-size:14px}
+.prayer-time small{font-size:11px;color:var(--muted)}
+.tool-status{font-size:12px;color:var(--muted);margin:9px 0 0}
+.ad-slot{min-height:80px;margin:16px auto;padding:10px;border:1px dashed #cbd2dc;border-radius:12px;text-align:center;color:var(--muted);font-size:12px}
+.ad-slot:empty{display:none}
+@media(max-width:720px){.ramadan-card{display:block}.countdown{margin-top:14px}.countdown span{flex:1;min-width:48px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:900px){.content-grid{grid-template-columns:minmax(0,1fr) 270px;gap:16px}}
 @media(max-width:720px){.site-wrap{width:calc(100% - 22px)}.header-inner{padding:22px 0;align-items:flex-start}.header-note{display:none}.brand-mark{width:46px;height:46px}.hero{padding:22px 18px;margin-top:16px}.content-grid{grid-template-columns:1fr;margin-top:16px}.sidebar-column{order:2}#footer-widgets{grid-template-columns:1fr}.panel,#Blog1{padding:16px}.nav-inner a{padding:7px 11px}}
@@ -116,6 +139,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       </form>
     </section>
 
+    <section class='tool-card ramadan-card' aria-labelledby='ramadan-title'>
+      <div><h2 id='ramadan-title'>العد التنازلي لرمضان</h2><p id='ramadan-message' aria-live='polite'>جارٍ تحديد بداية رمضان حسب التقويم الهجري…</p></div>
+      <div class='countdown' id='ramadan-countdown' aria-label='الوقت المتبقي لرمضان'><span><b>--</b><small>يوم</small></span><span><b>--</b><small>ساعة</small></span><span><b>--</b><small>دقيقة</small></span><span><b>--</b><small>ثانية</small></span></div>
+    </section>
+    <b:section id='ad-top' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
+
     <div class='content-grid'>
       <section class='main-column' aria-label='المقالات'>
         <b:section id='main' class='main-section' maxwidgets='1' showaddelement='yes'>
@@ -128,6 +157,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           <b:widget id='Label1' locked='false' title='التصنيفات' type='Label' version='2' visible='true'/>
           <b:widget id='HTML1' locked='false' title='مساحة تعريفية' type='HTML' version='2' visible='false'/>
         </b:section>
+        <section class='tool-card' id='prayer-widget' aria-labelledby='prayer-title'>
+          <h2 id='prayer-title'>مواقيت الصلاة</h2>
+          <form class='prayer-city-form' id='prayer-city-form'>
+            <label for='prayer-city' class='visually-hidden'>المدينة</label>
+            <input id='prayer-city' name='city' value='Aden' autocomplete='off' placeholder='اسم المدينة' aria-label='اسم المدينة'/>
+            <button type='submit'>عرض</button>
+          </form>
+          <div class='prayer-grid' id='prayer-times' aria-live='polite'><div class='prayer-time'>جارٍ التحميل…</div></div>
+          <p class='tool-status' id='prayer-status'>المصدر: خدمة AlAdhan. تحقق من التوقيت المحلي للمدينة.</p>
+        </section>
+        <b:section id='ad-sidebar' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
       </aside>
     </div>
 
@@ -135,6 +175,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <h2 class='panel-title'>اكتشف المزيد</h2>
       <b:section id='discovery' maxwidgets='4' showaddelement='yes'/>
     </section>
+    <b:section id='ad-before-footer' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
     <section id='footer-widgets' aria-label='روابط ومعلومات'>
       <b:section id='footer-one' maxwidgets='2' showaddelement='yes'/>
       <b:section id='footer-two' maxwidgets='2' showaddelement='yes'/>
@@ -155,5 +196,80 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       </nav>
     </div>
   </footer>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function(){
+    'use strict';
+    var prayerForm=document.getElementById('prayer-city-form');
+    var prayerGrid=document.getElementById('prayer-times');
+    var prayerStatus=document.getElementById('prayer-status');
+    var prayerNames=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+    function loadPrayerTimes(city){
+      if(!prayerGrid||!prayerStatus)return;
+      prayerGrid.textContent='جارٍ تحميل المواقيت…';
+      prayerStatus.textContent='جارٍ جلب مواقيت الصلاة لمدينة '+city+'…';
+      var url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
+      fetch(url).then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(payload){
+        if(!payload||payload.code!==200||!payload.data||!payload.data.timings)throw new Error('data');
+        var timings=payload.data.timings;
+        prayerGrid.textContent='';
+        prayerNames.forEach(function(item){
+          var cell=document.createElement('div');
+          cell.className='prayer-time';
+          var time=document.createElement('b');time.textContent=String(timings[item[0]]||'--').split(' ')[0];
+          var label=document.createElement('small');label.textContent=item[1];
+          cell.appendChild(time);cell.appendChild(label);prayerGrid.appendChild(cell);
+        });
+        var readable=payload.data.date&&payload.data.date.readable?payload.data.date.readable:'';
+        prayerStatus.textContent='المدينة: '+city+' — '+readable+' — المصدر: AlAdhan';
+      }).catch(function(){
+        prayerGrid.textContent='تعذر تحميل المواقيت حالياً.';
+        prayerStatus.textContent='تحقق من الاتصال أو جرّب اسم مدينة آخر. المصدر الخارجي: AlAdhan.';
+      });
+    }
+    if(prayerForm){
+      prayerForm.addEventListener('submit',function(e){e.preventDefault();var input=document.getElementById('prayer-city');var city=input&&input.value.trim();if(city)loadPrayerTimes(city);});
+      loadPrayerTimes('Aden');
+    }
+
+    var countdown=document.getElementById('ramadan-countdown');
+    var ramadanMessage=document.getElementById('ramadan-message');
+    function renderCountdown(target){
+      if(!countdown)return;
+      function tick(){
+        var diff=target.getTime()-Date.now();
+        if(diff<=0){countdown.textContent='رمضان مبارك';if(ramadanMessage)ramadanMessage.textContent='نسأل الله أن يبلغنا وإياكم رمضان.';return;}
+        var units=[86400000,3600000,60000,1000];
+        var labels=['يوم','ساعة','دقيقة','ثانية'];
+        var values=[];units.forEach(function(unit){values.push(Math.floor(diff/unit));diff%=unit;});
+        countdown.textContent='';
+        values.forEach(function(value,index){
+          var span=document.createElement('span');var b=document.createElement('b');var small=document.createElement('small');
+          b.textContent=String(value);small.textContent=labels[index];span.appendChild(b);span.appendChild(small);countdown.appendChild(span);
+        });
+      }
+      tick();window.setInterval(tick,1000);
+    }
+    function loadRamadanDate(){
+      if(!countdown)return;
+      fetch('https://api.aladhan.com/v1/hToG/1-9-1448').then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(payload){
+        var dateText=payload&&payload.data&&payload.data.gregorian&&payload.data.gregorian.date;
+        if(!dateText)throw new Error('date');
+        var parts=dateText.split('-');
+        var target=new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0]),0,0,0);
+        if(isNaN(target.getTime()))throw new Error('invalid date');
+        if(ramadanMessage)ramadanMessage.textContent='المتبقي حتى 1 رمضان 1448هـ وفق تقويم أم القرى؛ وقد يختلف بدء الشهر حسب الرؤية.';
+        renderCountdown(target);
+      }).catch(function(){
+        countdown.textContent='التاريخ غير متاح';
+        if(ramadanMessage)ramadanMessage.textContent='تعذر جلب التاريخ الهجري الآن. يرجى التحقق من موعد رمضان محلياً.';
+      });
+    }
+    loadRamadanDate();
+  })();
+  //]]>
+  </script>
+
 </body>
 </html>
