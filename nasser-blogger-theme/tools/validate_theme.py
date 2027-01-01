@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Basic structural validation for a Blogger XML theme."""
+from collections import Counter
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+path = Path(sys.argv[1] if len(sys.argv) > 1 else "source/theme.xml")
+root = ET.parse(path).getroot()
+widgets = [e for e in root.iter() if e.tag.endswith("widget")]
+sections = [e for e in root.iter() if e.tag.endswith("section")]
+includables = [e for e in root.iter() if e.tag.endswith("includable")]
+widget_ids = [e.attrib.get("id") for e in widgets if e.attrib.get("id")]
+section_ids = [e.attrib.get("id") for e in sections if e.attrib.get("id")]
+duplicate_widget_ids = [k for k, v in Counter(widget_ids).items() if v > 1]
+duplicate_section_ids = [k for k, v in Counter(section_ids).items() if v > 1]
+print(f"XML_PARSE=PASS")
+print(f"ROOT={root.tag}")
+print(f"WIDGETS={len(widgets)}")
+print(f"SECTIONS={len(sections)}")
+print(f"INCLUDABLES={len(includables)}")
+print(f"DUPLICATE_WIDGET_IDS={duplicate_widget_ids}")
+print(f"DUPLICATE_SECTION_IDS={duplicate_section_ids}")
+if duplicate_widget_ids:
+    raise SystemExit("FAIL: duplicate Blogger widget IDs")
