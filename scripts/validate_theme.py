@@ -38,7 +38,7 @@ require(all(widget_ids), "every Blogger widget must have an id")
 unique(section_ids, "Blogger section IDs")
 unique(widget_ids, "Blogger widget IDs")
 
-html_ids = re.findall(r"\\bid=['\\\"]([^'\\\"]+)['\\\"]", source)
+html_ids = re.findall(r"\bid=['\"]([^'\"]+)['\"]", source)
 unique(html_ids, "HTML id attributes")
 
 for section in sections:
@@ -83,7 +83,7 @@ scripts = [
 require(bool(scripts), "missing inline JavaScript")
 
 with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as js_file:
-    js_file.write("\\n".join(scripts))
+    js_file.write("\n".join(scripts))
     js_file.flush()
     subprocess.run(["node", "--check", js_file.name], check=True)
 
