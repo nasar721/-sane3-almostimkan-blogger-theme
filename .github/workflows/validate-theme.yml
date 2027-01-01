@@ -34,7 +34,12 @@ jobs:
           assert len(widget_ids) == len(set(widget_ids)), "Duplicate widget IDs"
           assert "dhikr-card" in path.read_text(), "Missing daily adhkar card"
           assert "og:type" in path.read_text(), "Missing Open Graph metadata"
-          print("XML is well-formed; required Blogger structures, metadata, and unique IDs verified.")
+          source = path.read_text()
+          assert "id='featured'" in source, "Missing featured content section"
+          assert "id='social-links'" in source, "Missing social links section"
+          assert "#Blog1 .blog-posts" in source, "Missing article card layout styles"
+          assert "blog-pager" in source, "Missing pagination styles"
+          print("XML is well-formed; Blogger structures, metadata, article layout, and unique IDs verified.")
 
           import subprocess, tempfile
           scripts = [node.text or "" for node in root.iter() if node.tag.endswith("script") and node.get("type") == "text/javascript"]
