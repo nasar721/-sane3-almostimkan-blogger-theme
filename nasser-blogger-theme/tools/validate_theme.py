@@ -92,3 +92,6 @@ missing_media_markers = [name for name in media_markers if name not in source]
 print(f"MISSING_CONTENT_MEDIA_MARKERS={missing_media_markers}")
 if missing_media_markers:
     raise SystemExit("FAIL: content media markers missing")
+
+print(f"WIDGET_TYPE_INVENTORY={sorted(set(e.attrib.get('type', 'unknown') for e in widgets))}")
+print(f"SECTION_INVENTORY={sorted(set(e.attrib.get('id', 'unknown') for e in sections))}")

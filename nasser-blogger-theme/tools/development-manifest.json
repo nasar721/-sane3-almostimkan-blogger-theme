@@ -1,0 +1,18 @@
+{
+  "name": "nasser-blogger-theme",
+  "status": "review",
+  "source": "source/theme.xml",
+  "backup": "backup/theme-original-2026-12-27.xml",
+  "tools": [
+    "tools/validate_theme.py",
+    "tools/compare_theme.py",
+    "tools/package_theme.py"
+  ],
+  "constraints": {
+    "publish_to_blogger": false,
+    "merge_to_main": false,
+    "preserve_ad_configuration": true,
+    "preserve_comment_configuration": true,
+    "preserve_content_links": true
+  }
+}

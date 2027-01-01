@@ -1,0 +1,22 @@
+name: Validate Blogger theme
+
+on:
+  push:
+    paths:
+      - "nasser-blogger-theme/**"
+      - ".github/workflows/theme-validation.yml"
+  pull_request:
+    paths:
+      - "nasser-blogger-theme/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run structural validation
+        run: python3 nasser-blogger-theme/tools/validate_theme.py nasser-blogger-theme/source/theme.xml
+      - name: Compare working and backup themes
+        run: python3 nasser-blogger-theme/tools/compare_theme.py
+      - name: Build review package
+        run: python3 nasser-blogger-theme/tools/package_theme.py
