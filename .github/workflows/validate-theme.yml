@@ -2,51 +2,28 @@ name: Validate Blogger theme
 
 on:
   pull_request:
+    paths:
+      - "theme.xml"
+      - "scripts/**"
+      - ".github/workflows/validate-theme.yml"
   push:
     branches:
       - feat/blogger-theme-foundation
+    paths:
+      - "theme.xml"
+      - "scripts/**"
+      - ".github/workflows/validate-theme.yml"
+
+permissions:
+  contents: read
 
 jobs:
   validate:
+    name: Static theme validation
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Validate XML and Blogger structure
-        run: |
-          python - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-
-          path = Path("theme.xml")
-          root = ET.parse(path).getroot()
-          ns = {
-              "b": "http://www.google.com/2005/gml/b",
-              "data": "http://www.google.com/2005/gml/data",
-              "expr": "http://www.google.com/2005/gml/expr",
-          }
-          assert root.tag.endswith("html"), "Root element must be html"
-          assert root.find(".//b:skin", ns) is not None, "Missing Blogger skin"
-          assert root.find(".//b:section[@id='main']", ns) is not None, "Missing main section"
-          assert root.find(".//b:widget[@type='Blog']", ns) is not None, "Missing Blog widget"
-          section_ids = [x.get("id") for x in root.findall(".//b:section", ns)]
-          widget_ids = [x.get("id") for x in root.findall(".//b:widget", ns)]
-          assert len(section_ids) == len(set(section_ids)), "Duplicate section IDs"
-          assert len(widget_ids) == len(set(widget_ids)), "Duplicate widget IDs"
-          assert "dhikr-card" in path.read_text(), "Missing daily adhkar card"
-          assert "og:type" in path.read_text(), "Missing Open Graph metadata"
-          source = path.read_text()
-          assert "id='featured'" in source, "Missing featured content section"
-          assert "id='social-links'" in source, "Missing social links section"
-          assert "#Blog1 .blog-posts" in source, "Missing article card layout styles"
-          assert "blog-pager" in source, "Missing pagination styles"
-          print("XML is well-formed; Blogger structures, metadata, article layout, and unique IDs verified.")
-
-          import subprocess, tempfile
-          scripts = [node.text or "" for node in root.iter() if node.tag.endswith("script") and node.get("type") == "text/javascript"]
-          assert scripts, "Missing JavaScript tools"
-          with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as js_file:
-              js_file.write("\n".join(scripts))
-              js_file.flush()
-              subprocess.run(["node", "--check", js_file.name], check=True)
-          print("Embedded JavaScript syntax verified with Node.js.")
-          PY
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate Blogger XML, structure, accessibility, integrations, and JavaScript
+        run: python scripts/validate_theme.py
