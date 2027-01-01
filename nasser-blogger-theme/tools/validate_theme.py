@@ -42,3 +42,6 @@ decoding_marker = "setAttribute('decoding','async')" in source
 print(f"NATIVE_LAZY_LOADING_MARKERS={native_lazy_marker and decoding_marker}")
 if not (native_lazy_marker and decoding_marker):
     raise SystemExit("FAIL: native lazy-loading markers missing")
+
+known_comment_duplicate = duplicate_section_ids == ["comments"]
+print(f"KNOWN_COMMENTS_SECTION_DUPLICATE={known_comment_duplicate}")
