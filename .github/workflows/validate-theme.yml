@@ -1,0 +1,36 @@
+name: Validate Blogger theme
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feat/blogger-theme-foundation
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate XML and Blogger structure
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path("theme.xml")
+          root = ET.parse(path).getroot()
+          ns = {
+              "b": "http://www.google.com/2005/gml/b",
+              "data": "http://www.google.com/2005/gml/data",
+              "expr": "http://www.google.com/2005/gml/expr",
+          }
+          assert root.tag.endswith("html"), "Root element must be html"
+          assert root.find(".//b:skin", ns) is not None, "Missing Blogger skin"
+          assert root.find(".//b:section[@id='main']", ns) is not None, "Missing main section"
+          assert root.find(".//b:widget[@type='Blog']", ns) is not None, "Missing Blog widget"
+          section_ids = [x.get("id") for x in root.findall(".//b:section", ns)]
+          widget_ids = [x.get("id") for x in root.findall(".//b:widget", ns)]
+          assert len(section_ids) == len(set(section_ids)), "Duplicate section IDs"
+          assert len(widget_ids) == len(set(widget_ids)), "Duplicate widget IDs"
+          print("XML is well-formed; required Blogger structures and unique IDs verified.")
+          PY
