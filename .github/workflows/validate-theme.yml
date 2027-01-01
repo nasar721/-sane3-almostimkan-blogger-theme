@@ -37,7 +37,7 @@ jobs:
           print("XML is well-formed; required Blogger structures, metadata, and unique IDs verified.")
 
           import subprocess, tempfile
-          scripts = [node.text or "" for node in root.findall(".//script") if node.get("type") == "text/javascript"]
+          scripts = [node.text or "" for node in root.iter() if node.tag.endswith("script") and node.get("type") == "text/javascript"]
           assert scripts, "Missing JavaScript tools"
           with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as js_file:
               js_file.write("\n".join(scripts))
