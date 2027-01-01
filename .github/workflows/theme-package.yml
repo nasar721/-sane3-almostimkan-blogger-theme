@@ -1,0 +1,31 @@
+name: Package Blogger theme for upload
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "nasser-blogger-theme/source/theme.xml"
+      - "nasser-blogger-theme/tools/**"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate theme
+        run: python3 nasser-blogger-theme/tools/validate_theme.py nasser-blogger-theme/source/theme.xml
+      - name: Create Blogger upload package
+        run: |
+          mkdir -p dist
+          cp nasser-blogger-theme/source/theme.xml dist/theme.xml
+          cd dist && zip -q ../nasser-blogger-theme-for-blogger.zip theme.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blogger-theme-upload
+          path: nasser-blogger-theme-for-blogger.zip
+          if-no-files-found: error
