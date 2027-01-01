@@ -346,7 +346,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       if(!countdown)return;
       requestJson('https://api.aladhan.com/v1/hToG/1-9-1448').then(function(payload){
         var dateText=payload&&payload.code===200&&payload.data&&payload.data.gregorian&&payload.data.gregorian.date;
-        if(typeof dateText!=='string'||!/^\\d{2}-\\d{2}-\\d{4}$/.test(dateText))throw new Error('invalid date response');
+        if(typeof dateText!=='string'||!/^\d{2}-\d{2}-\d{4}$/.test(dateText))throw new Error('invalid date response');
         var parts=dateText.split('-').map(Number);
         var target=new Date(parts[2],parts[1]-1,parts[0],0,0,0);
         if(isNaN(target.getTime())||target.getFullYear()!==parts[2]||target.getMonth()!==parts[1]-1||target.getDate()!==parts[0])throw new Error('invalid calendar date');
