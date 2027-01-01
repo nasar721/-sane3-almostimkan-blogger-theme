@@ -34,3 +34,11 @@ missing_landmarks = [name for name in landmarks if name not in source]
 print(f"MISSING_ACCESSIBILITY_MARKERS={missing_landmarks}")
 if missing_landmarks:
     raise SystemExit("FAIL: missing accessibility landmarks")
+
+external_scripts = source.count("<script")
+print(f"SCRIPT_TAGS={external_scripts}")
+native_lazy_marker = "setAttribute('loading','lazy')" in source
+decoding_marker = "setAttribute('decoding','async')" in source
+print(f"NATIVE_LAZY_LOADING_MARKERS={native_lazy_marker and decoding_marker}")
+if not (native_lazy_marker and decoding_marker):
+    raise SystemExit("FAIL: native lazy-loading markers missing")

@@ -43,6 +43,11 @@
 <meta expr:content='data:view.featuredImage' name='twitter:image'/>
 </b:if>
 <meta expr:content='data:view.title.escaped' property='og:image:alt'/>
+<script type='text/javascript'>
+//<![CDATA[
+(function(){document.addEventListener('DOMContentLoaded',function(){var images=document.querySelectorAll('img:not([loading])');for(var i=0;i<images.length;i++){if(!images[i].closest('#Super-MenuTested')){images[i].setAttribute('loading','lazy');}images[i].setAttribute('decoding','async');}});})();
+//]]>
+</script>
 <b:if cond='data:view.isHomepage'>
 <meta expr:content='data:blog.title' property='og:title'/>
 </b:if>
