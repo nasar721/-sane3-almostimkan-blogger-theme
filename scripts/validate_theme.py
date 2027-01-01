@@ -35,6 +35,10 @@ section_ids = [node.get("id", "") for node in sections]
 widget_ids = [node.get("id", "") for node in widgets]
 require(all(section_ids), "every Blogger section must have an id")
 require(all(widget_ids), "every Blogger widget must have an id")
+require(all(re.fullmatch(r"[A-Za-z0-9]+", value) for value in section_ids),
+        "Blogger section IDs must contain letters and numbers only")
+require(all(re.fullmatch(r"[A-Za-z0-9]+", value) for value in widget_ids),
+        "Blogger widget IDs must contain letters and numbers only")
 unique(section_ids, "Blogger section IDs")
 unique(widget_ids, "Blogger widget IDs")
 
@@ -51,8 +55,8 @@ require(blog_widgets[0].get("id") == "Blog1", "Blog widget ID must remain Blog1"
 require(any(section.get("id") == "main" and blog_widgets[0] in list(section) for section in sections),
         "Blog1 must be inside the main section")
 
-required_sections = ["featured", "sidebar", "ad-top", "ad-sidebar", "ad-before-footer",
-                    "footer-one", "footer-two", "footer-three", "social-links"]
+required_sections = ["featured", "sidebar", "adtop", "adsidebar", "adbeforefooter",
+                    "footerone", "footertwo", "footerthree", "sociallinks"]
 for section_id in required_sections:
     require(section_id in section_ids, f"missing expected section: {section_id}")
 
