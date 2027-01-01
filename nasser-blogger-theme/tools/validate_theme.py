@@ -29,3 +29,8 @@ missing = [name for name in required if name not in source]
 print(f"MISSING_SEO_MARKERS={missing}")
 if missing:
     raise SystemExit("FAIL: missing SEO markers")
+landmarks = ("skip-to-content", "role='complementary'", "role='contentinfo'", "<main ")
+missing_landmarks = [name for name in landmarks if name not in source]
+print(f"MISSING_ACCESSIBILITY_MARKERS={missing_landmarks}")
+if missing_landmarks:
+    raise SystemExit("FAIL: missing accessibility landmarks")

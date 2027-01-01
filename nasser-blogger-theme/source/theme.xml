@@ -42,6 +42,7 @@
 <meta expr:content='data:view.featuredImage' property='og:image'/>
 <meta expr:content='data:view.featuredImage' name='twitter:image'/>
 </b:if>
+<meta expr:content='data:view.title.escaped' property='og:image:alt'/>
 <b:if cond='data:view.isHomepage'>
 <meta expr:content='data:blog.title' property='og:title'/>
 </b:if>
@@ -1400,6 +1401,13 @@ span.bt-text{left:0;right:0;}
 
 /* NASSER template refinement: accessibility, responsive media and mobile reading */
 html{scroll-behavior:smooth;}
+@media print{
+  #Super-MenuTested,#top-bar,#menu-space,#sidebar-container,.share-runs,.feed-share,.backTop,.comments-section{display:none!important;}
+  #outer-wrapper,#center-container,.container,.outer-container,#feed-view{width:100%!important;max-width:none!important;overflow:visible!important;}
+  body{background:#fff!important;color:#000!important;}
+  a{color:#000!important;text-decoration:underline;}
+  .post-body{font-size:12pt!important;line-height:1.6!important;}
+}
 .skip-to-content{position:absolute;top:-100px;right:16px;z-index:1000000;background:#112b3e;color:#fff;padding:10px 16px;border-radius:4px;font-weight:700;}
 .skip-to-content:focus{top:16px;}
 ::selection{background:#c79a38;color:#112b3e;}
@@ -1982,7 +1990,7 @@ fixedSidebar = true;
   <b:includable id='postLocation'><b:comment>Disabled</b:comment></b:includable>
   <b:includable id='postMeta' var='post'>
     <b:if cond='!data:view.isPage'>
-    <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;mainEntityOfPage&quot;:{&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;},&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;description&quot;:&quot;<data:post.snippets.short.jsonEscaped/>&quot;,&quot;inLanguage&quot;:&quot;ar&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;,&quot;dateModified&quot;:&quot;<data:post.lastUpdated.iso8601.jsonEscaped/>&quot;,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;<data:blog.title/>&quot;,&quot;logo&quot;:{&quot;@type&quot;:&quot;ImageObject&quot;,&quot;url&quot;:&quot;https://lh3.googleusercontent.com/ULB6iBuCeTVvSjjjU1A-O8e9ZpVba6uvyhtiWRti_rBAs9yMYOFBujxriJRZ-A=h60&quot;,&quot;width&quot;:206,&quot;height&quot;:60}}}</script>
+    <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;mainEntityOfPage&quot;:{&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;},&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;description&quot;:&quot;<data:post.snippets.short.jsonEscaped/>&quot;,&quot;inLanguage&quot;:&quot;ar&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;,&quot;dateModified&quot;:&quot;<data:post.lastUpdated.iso8601.jsonEscaped/>&quot;,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;<data:blog.title/>&quot;,&quot;logo&quot;:{&quot;@type&quot;:&quot;ImageObject&quot;,&quot;url&quot;:&quot;<data:blog.blogspotFaviconUrl/>&quot;}}}</script>
     </b:if>
   </b:includable>
   <b:includable id='postMetadataJSONImage'><b:comment>Disabled</b:comment></b:includable>
@@ -3617,7 +3625,7 @@ updateCountdown();
           <b:includable id='postLocation'><b:comment>Disabled</b:comment></b:includable>
           <b:includable id='postMeta' var='post'>
             <b:if cond='!data:view.isPage'>
-            <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;mainEntityOfPage&quot;:{&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;},&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;description&quot;:&quot;<data:post.snippets.short.jsonEscaped/>&quot;,&quot;inLanguage&quot;:&quot;ar&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;,&quot;dateModified&quot;:&quot;<data:post.lastUpdated.iso8601.jsonEscaped/>&quot;,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;<data:blog.title/>&quot;,&quot;logo&quot;:{&quot;@type&quot;:&quot;ImageObject&quot;,&quot;url&quot;:&quot;https://lh3.googleusercontent.com/ULB6iBuCeTVvSjjjU1A-O8e9ZpVba6uvyhtiWRti_rBAs9yMYOFBujxriJRZ-A=h60&quot;,&quot;width&quot;:206,&quot;height&quot;:60}}}</script>
+            <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;mainEntityOfPage&quot;:{&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;},&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;description&quot;:&quot;<data:post.snippets.short.jsonEscaped/>&quot;,&quot;inLanguage&quot;:&quot;ar&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;,&quot;dateModified&quot;:&quot;<data:post.lastUpdated.iso8601.jsonEscaped/>&quot;,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;<data:blog.title/>&quot;,&quot;logo&quot;:{&quot;@type&quot;:&quot;ImageObject&quot;,&quot;url&quot;:&quot;<data:blog.blogspotFaviconUrl/>&quot;}}}</script>
             </b:if>
           </b:includable>
           <b:includable id='postMetadataJSONImage'><b:comment>Disabled</b:comment></b:includable>
@@ -3904,7 +3912,7 @@ updateCountdown();
     </b:if>
     </main>
     <!-- Sidebar Wrapper -->
-    <aside id='sidebar-container' itemscope='itemscope' itemtype='https://schema.org/WPSideBar' role='banner'>
+    <aside id='sidebar-container' itemscope='itemscope' itemtype='https://schema.org/WPSideBar' role='complementary'>
       <b:section class='sidebar' id='sidebar' name='Sidebar Right' showaddelement='yes'>
         <b:widget id='PopularPosts1' locked='false' title='مواضيع شائعة' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
@@ -4074,7 +4082,7 @@ updateCountdown();
       </b:section>
     </div>
     </b:if>
-<div class='flex-footer' id='bnfg-gx3s3' itemscope='itemscope' itemtype='https://schema.org/WPFooter' role='banner'>
+<div class='flex-footer' id='bnfg-gx3s3' itemscope='itemscope' itemtype='https://schema.org/WPFooter' role='contentinfo'>
     <div class='flex-ft footer-data'>
         <div class='container'>
         <div class='fl-footer'>
