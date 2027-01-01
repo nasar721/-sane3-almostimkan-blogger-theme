@@ -32,5 +32,16 @@ jobs:
           widget_ids = [x.get("id") for x in root.findall(".//b:widget", ns)]
           assert len(section_ids) == len(set(section_ids)), "Duplicate section IDs"
           assert len(widget_ids) == len(set(widget_ids)), "Duplicate widget IDs"
-          print("XML is well-formed; required Blogger structures and unique IDs verified.")
+          assert "dhikr-card" in path.read_text(), "Missing daily adhkar card"
+          assert "og:type" in path.read_text(), "Missing Open Graph metadata"
+          print("XML is well-formed; required Blogger structures, metadata, and unique IDs verified.")
+
+          import subprocess, tempfile
+          scripts = [node.text or "" for node in root.findall(".//script") if node.get("type") == "text/javascript"]
+          assert scripts, "Missing JavaScript tools"
+          with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as js_file:
+              js_file.write("\\n".join(scripts))
+              js_file.flush()
+              subprocess.run(["node", "--check", js_file.name], check=True)
+          print("Embedded JavaScript syntax verified with Node.js.")
           PY
