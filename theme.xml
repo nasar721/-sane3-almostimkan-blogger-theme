@@ -94,7 +94,7 @@ button,input{font:inherit}
 .prayer-time small{font-size:11px;color:var(--muted)}
 .tool-status{font-size:12px;color:var(--muted);margin:9px 0 0}
 .ad-slot{min-height:80px;margin:16px auto;padding:10px;border:1px dashed #cbd2dc;border-radius:12px;text-align:center;color:var(--muted);font-size:12px}
-.ad-slot:empty{display:none}
+.ad-slot:empty{display:none}\n.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:720px){.ramadan-card{display:block}.countdown{margin-top:14px}.countdown span{flex:1;min-width:48px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -209,7 +209,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       if(!prayerGrid||!prayerStatus)return;
       prayerGrid.textContent='جارٍ تحميل المواقيت…';
       prayerStatus.textContent='جارٍ جلب مواقيت الصلاة لمدينة '+city+'…';
-      var url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
+      var now=new Date();\n      var date=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');\n      var url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
       fetch(url).then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(payload){
         if(!payload||payload.code!==200||!payload.data||!payload.data.timings)throw new Error('data');
         var timings=payload.data.timings;
