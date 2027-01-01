@@ -42,6 +42,26 @@ require(all(re.fullmatch(r"[A-Za-z0-9]+", value) for value in widget_ids),
 unique(section_ids, "Blogger section IDs")
 unique(widget_ids, "Blogger widget IDs")
 
+for section in sections:
+    maxwidgets = section.get("maxwidgets")
+    require(maxwidgets is not None and maxwidgets.isdigit() and int(maxwidgets) > 0,
+            f"section {section.get('id')} must have a positive maxwidgets value")
+    require(section.get("showaddelement") in {"yes", "no"},
+            f"section {section.get('id')} must define showaddelement as yes or no")
+
+for widget in widgets:
+    widget_type = widget.get("type", "")
+    widget_id = widget.get("id", "")
+    require(bool(widget_type), f"widget {widget_id} must define its type")
+    require(widget_id.startswith(widget_type) and widget_id[len(widget_type):].isdigit(),
+            f"widget ID {widget_id} must match its type followed by a numeric suffix")
+    require(widget.get("version") in {"1", "2"},
+            f"widget {widget_id} must declare a supported Blogger widget version")
+    require(widget.get("visible") in {"true", "false"},
+            f"widget {widget_id} must define visible as true or false")
+    require(widget.get("locked") in {"true", "false"},
+            f"widget {widget_id} must define locked as true or false")
+
 html_ids = re.findall(r"\bid=['\"]([^'\"]+)['\"]", source)
 unique(html_ids, "HTML id attributes")
 
