@@ -40,7 +40,7 @@ jobs:
           scripts = [node.text or "" for node in root.findall(".//script") if node.get("type") == "text/javascript"]
           assert scripts, "Missing JavaScript tools"
           with tempfile.NamedTemporaryFile(mode="w", suffix=".js", encoding="utf-8") as js_file:
-              js_file.write("\\n".join(scripts))
+              js_file.write("\n".join(scripts))
               js_file.flush()
               subprocess.run(["node", "--check", js_file.name], check=True)
           print("Embedded JavaScript syntax verified with Node.js.")
