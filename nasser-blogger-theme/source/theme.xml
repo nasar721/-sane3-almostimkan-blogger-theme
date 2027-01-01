@@ -1406,6 +1406,7 @@ span.bt-text{left:0;right:0;}
 
 /* NASSER template refinement: accessibility, responsive media and mobile reading */
 html{scroll-behavior:smooth;}
+html,body{direction:rtl;}
 *{min-width:0;}
 .container,.outer-container,#center-container,#feed-view,#sidebar-container{max-width:100%;}
 .post-body p,.post-body li,.post-body h1,.post-body h2,.post-body h3,.post-body h4{overflow-wrap:anywhere;}

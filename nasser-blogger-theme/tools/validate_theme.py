@@ -62,3 +62,33 @@ missing_media_markers = [name for name in safe_media_markers if name not in sour
 print(f"MISSING_SAFE_MEDIA_MARKERS={missing_media_markers}")
 if missing_media_markers:
     raise SystemExit("FAIL: safe media markers missing")
+
+rtl_markers = ("dir='rtl'", "class='rtl'", "direction:rtl")
+missing_rtl_markers = [name for name in rtl_markers if name not in source]
+print(f"MISSING_RTL_MARKERS={missing_rtl_markers}")
+if missing_rtl_markers:
+    raise SystemExit("FAIL: RTL markers missing")
+
+comment_markers = ("id='comments'", "data:post.commentSrc", "comments-section")
+missing_comment_markers = [name for name in comment_markers if name not in source]
+print(f"MISSING_COMMENTS_MARKERS={missing_comment_markers}")
+if missing_comment_markers:
+    raise SystemExit("FAIL: comments markers missing")
+
+ad_markers = ("adsbygoogle.js", "pagead2.googlesyndication.com", "AdSense")
+missing_ad_markers = [name for name in ad_markers if name not in source]
+print(f"MISSING_AD_MARKERS={missing_ad_markers}")
+if missing_ad_markers:
+    raise SystemExit("FAIL: ad markers missing")
+
+article_markers = ("item-post", "post-body", "application/ld+json", "entry-title")
+missing_article_markers = [name for name in article_markers if name not in source]
+print(f"MISSING_ARTICLE_MARKERS={missing_article_markers}")
+if missing_article_markers:
+    raise SystemExit("FAIL: article markers missing")
+
+media_markers = ("iframe", "video-frame", "post-body table", "post-body img")
+missing_media_markers = [name for name in media_markers if name not in source]
+print(f"MISSING_CONTENT_MEDIA_MARKERS={missing_media_markers}")
+if missing_media_markers:
+    raise SystemExit("FAIL: content media markers missing")
