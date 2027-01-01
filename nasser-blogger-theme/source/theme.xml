@@ -19,6 +19,8 @@
 <meta content='adult' name='rating'/>
 </b:if>
 <link expr:href='data:view.url.canonical' rel='canonical'/>
+<meta content='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' name='robots'/>
+<link crossorigin='anonymous' href='//fonts.gstatic.com' rel='preconnect'/>
 <data:blog.feedLinks/><data:blog.meTag/>
 <meta expr:content='data:view.description.escaped' name='description'/>
 <!-- Metadata for Open Graph protocol available here http://ogp.me/. -->
@@ -55,7 +57,7 @@
 
 <meta content='summary_large_image' name='twitter:card'/>
 <meta expr:content='data:view.title.escaped' name='twitter:title'/>
-<meta content='nasar721.blogspot.com' name='twitter:domain'/>
+<meta expr:content='data:blog.homepageUrl' name='twitter:domain'/>
 <meta expr:content='data:view.description.escaped' name='twitter:description'/>
 
 <meta content='ar_YE' property='og:locale'/>
@@ -83,8 +85,8 @@ This Theme is Created by 7amian.com This work is licensed under a Creative Commo
     <Variable name="body.background" description="Theme Background Color" type="background" color="#f3f8ff" default="#f3f8ff url() repeat fixed top left" value="#f3f8ff url() repeat fixed top left"/>
     <Variable name="main.text.color" description="Theme Main Text Color" type="color" default="#101010" value="#101010"/>
     <Variable name="main.link.color" description="Theme Main Link Color" type="color" default="#112b3e" value="#112b3e"/>
-    <Variable name="keycolor" description="Mobile Address Bar Color" type="color" default="#4E65FF" value="#4E65FF"/>
-    <Variable name="main.button.color" description="Main Buttons Colors" type="color" default="#4E65FF" value="#4E65FF"/>
+    <Variable name="keycolor" description="Mobile Address Bar Color" type="color" default="#112b3e" value="#112b3e"/>
+    <Variable name="main.button.color" description="Main Buttons Colors" type="color" default="#112b3e" value="#112b3e"/>
     <Variable name="main.button.text.color" description="Main Buttons Text Color" type="color" default="#ffffff" value="#ffffff"/>
     <Variable name="text.post.inner" description="Posts Article Text Color" type="color" default="#505050" value="#505050"/>
     <Variable name="theme.text.color" description="Theme Text Color" type="color" default="#3e3e3e"  value="#3e3e3e"/>
@@ -106,7 +108,7 @@ This Theme is Created by 7amian.com This work is licensed under a Creative Commo
     <Group description="Featured Gadgets Colors" selector="#feed-view">
     <Variable name="featured.gadgets.title" description="Featured Gadgets Title" type="color" default="#e8e8e8"  value="#e8e8e8"/>
     <Variable name="featured.posts.title" description="Featured Posts Title" type="color" default="#333333"  value="#333333"/>
-    <Variable name="lables.buttons.color" description="Lables Buttons Color" type="color" default="#4E65FF"  value="#4E65FF"/>
+    <Variable name="lables.buttons.color" description="Lables Buttons Color" type="color" default="#c79a38" value="#c79a38"/>
     <Variable name="lables.text.color" description="Lables Buttons Text Color" type="color" default="#ffffff"  value="#ffffff"/>
     </Group>
     <Group description="Sidebar Colors" selector="div.sidebar">
@@ -1398,6 +1400,11 @@ span.bt-text{left:0;right:0;}
 
 /* NASSER template refinement: accessibility, responsive media and mobile reading */
 html{scroll-behavior:smooth;}
+.skip-to-content{position:absolute;top:-100px;right:16px;z-index:1000000;background:#112b3e;color:#fff;padding:10px 16px;border-radius:4px;font-weight:700;}
+.skip-to-content:focus{top:16px;}
+::selection{background:#c79a38;color:#112b3e;}
+button,a,input,textarea,select{touch-action:manipulation;}
+img,video,iframe{border-radius:4px;}
 img,video,svg{max-width:100%;}
 .post-body img,.post-body video{height:auto;}
 .post-body{overflow-wrap:anywhere;}
@@ -2431,6 +2438,7 @@ fixedSidebar = true;
     <script type='text/javascript'>cookieChoices = {};</script>
 </head>
 <body expr:class='data:blog.pageType' id='mainContent'>
+<a class='skip-to-content' href='#feed-view'>تخط إلى المحتوى</a>
 <script type='text/javascript'>
 //<![CDATA[
 (localStorage.getItem('mode')) === 'darkmode' ? document.querySelector('#mainContent').classList.add('dark'): document.querySelector('#mainContent').classList.remove('dark')

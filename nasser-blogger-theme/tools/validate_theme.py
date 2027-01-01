@@ -23,3 +23,9 @@ print(f"DUPLICATE_WIDGET_IDS={duplicate_widget_ids}")
 print(f"DUPLICATE_SECTION_IDS={duplicate_section_ids}")
 if duplicate_widget_ids:
     raise SystemExit("FAIL: duplicate Blogger widget IDs")
+required = ("viewport", "canonical", "robots", "og:title", "twitter:card")
+source = path.read_text(encoding="utf-8")
+missing = [name for name in required if name not in source]
+print(f"MISSING_SEO_MARKERS={missing}")
+if missing:
+    raise SystemExit("FAIL: missing SEO markers")
