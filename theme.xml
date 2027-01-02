@@ -53,6 +53,7 @@ button,input{font:inherit}
 .main-nav{background:#172a49;border-top:1px solid rgba(255,255,255,.08)}
 .nav-inner{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:8px 0}
 .nav-inner a{white-space:nowrap;color:#f5f6f8;padding:8px 14px;border-radius:10px;font-size:14px}
+.nav-inner .widget,.nav-inner .widget-content{margin:0}.nav-inner .widget-content ul{display:flex;align-items:center;gap:7px;list-style:none;padding:0;margin:0}.nav-inner .widget-content li{white-space:nowrap}
 .nav-inner a:hover,.nav-inner a:focus{background:rgba(214,173,88,.15);color:var(--gold-soft)}
 .hero{margin:26px auto 22px;padding:27px 30px;border-radius:var(--radius);background:linear-gradient(115deg,#172a49,#243d60);color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(214,173,88,.22);border-radius:50%;left:-65px;bottom:-150px}
@@ -105,7 +106,7 @@ body.item #Blog1 .post-body img,body.static_page #Blog1 .post-body img{max-heigh
 .site-footer{background:var(--navy);color:#e5eaf2;padding:28px 0;margin-top:20px}
 .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
 .footer-brand{font-weight:bold;color:var(--gold-soft)}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.footer-links-wrap{display:grid;gap:12px;justify-items:end}
+.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.footer-links-wrap{display:grid;gap:12px;justify-items:end}.footer-links-wrap .widget,.footer-links-wrap .widget-content{margin:0}.footer-links-wrap .widget-content ul{display:flex;gap:15px;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:13px}
 .copyright{font-size:12px;color:#b8c2d2;margin-top:10px}
 
 /* Ramadan, prayer and ad-area components */
@@ -159,13 +160,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     </div>
     <nav class='main-nav' aria-label='القائمة الرئيسية'>
       <div class='site-wrap nav-inner'>
-        <a expr:href='data:blog.homepageUrl'>الرئيسية</a>
-        <a href='/search/label/تقنية'>التقنية</a>
-        <a href='/search/label/ذكاء%20اصطناعي'>الذكاء الاصطناعي</a>
-        <a href='/search/label/معرفة'>المعرفة</a>
-        <a href='/search/label/قصص%20وعبر'>قصص وعبر</a>
-        <a href='/p/about.html'>من نحن</a>
-        <a href='/p/contact.html'>اتصل بنا</a>
+        <b:section id='navlinks' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='PageList1' locked='false' title='القائمة الرئيسية' type='PageList' version='2' visible='true'/>
+        </b:section>
       </div>
     </nav>
   </header>
@@ -243,11 +240,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <div class='copyright'>© <data:blog.title/> — جميع الحقوق محفوظة.</div>
       </div>
       <div class='footer-links-wrap'>
-        <nav class='footer-links' aria-label='روابط تذييل الصفحة'>
-          <a href='/p/about.html'>من نحن</a>
-          <a href='/p/contact.html'>اتصل بنا</a>
-          <a href='/p/privacy-policy.html'>سياسة الخصوصية</a>
-        </nav>
+        <b:section id='footerlinks' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='PageList2' locked='false' title='روابط التذييل' type='PageList' version='2' visible='true'/>
+        </b:section>
         <b:section id='sociallinks' class='social-links' maxwidgets='1' showaddelement='yes'/>
       </div>
     </div>
@@ -261,6 +256,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var prayerGrid=document.getElementById('prayer-times');
     var prayerStatus=document.getElementById('prayer-status');
     var prayerNames=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+    function requestJson(url){
+      if(typeof window.fetch!=='function')return Promise.reject(new Error('fetch unavailable'));
+      return window.fetch(url).then(function(response){
+        if(!response||!response.ok)throw new Error('request failed');
+        return response.json();
+      });
+    }
     function loadPrayerTimes(city){
       if(!prayerGrid||!prayerStatus)return;
       prayerGrid.textContent='جارٍ تحميل المواقيت…';
@@ -268,7 +270,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       var now=new Date();
       var date=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');
       var url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
-      fetch(url).then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(payload){
+      requestJson(url).then(function(payload){
         if(!payload||payload.code!==200||!payload.data||!payload.data.timings)throw new Error('data');
         var timings=payload.data.timings;
         prayerGrid.textContent='';
@@ -323,9 +325,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var ramadanMessage=document.getElementById('ramadan-message');
     function renderCountdown(target){
       if(!countdown)return;
+      var intervalId=null;
       function tick(){
         var diff=target.getTime()-Date.now();
-        if(diff<=0){countdown.textContent='رمضان مبارك';if(ramadanMessage)ramadanMessage.textContent='نسأل الله أن يبلغنا وإياكم رمضان.';return;}
+        if(diff<=0){
+          countdown.textContent='رمضان مبارك';
+          if(ramadanMessage)ramadanMessage.textContent='نسأل الله أن يبلغنا وإياكم رمضان.';
+          if(intervalId!==null){window.clearInterval(intervalId);intervalId=null;}
+          return false;
+        }
         var units=[86400000,3600000,60000,1000];
         var labels=['يوم','ساعة','دقيقة','ثانية'];
         var values=[];units.forEach(function(unit){values.push(Math.floor(diff/unit));diff%=unit;});
@@ -334,17 +342,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           var span=document.createElement('span');var b=document.createElement('b');var small=document.createElement('small');
           b.textContent=String(value);small.textContent=labels[index];span.appendChild(b);span.appendChild(small);countdown.appendChild(span);
         });
+        return true;
       }
-      tick();window.setInterval(tick,1000);
+      if(tick())intervalId=window.setInterval(tick,1000);
     }
     function loadRamadanDate(){
       if(!countdown)return;
-      fetch('https://api.aladhan.com/v1/hToG/1-9-1448').then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(payload){
-        var dateText=payload&&payload.data&&payload.data.gregorian&&payload.data.gregorian.date;
-        if(!dateText)throw new Error('date');
-        var parts=dateText.split('-');
-        var target=new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0]),0,0,0);
-        if(isNaN(target.getTime()))throw new Error('invalid date');
+      requestJson('https://api.aladhan.com/v1/hToG/1-9-1448').then(function(payload){
+        var dateText=payload&&payload.code===200&&payload.data&&payload.data.gregorian&&payload.data.gregorian.date;
+        if(typeof dateText!=='string'||!/^\d{2}-\d{2}-\d{4}$/.test(dateText))throw new Error('invalid date response');
+        var parts=dateText.split('-').map(Number);
+        var target=new Date(parts[2],parts[1]-1,parts[0],0,0,0);
+        if(isNaN(target.getTime())||target.getFullYear()!==parts[2]||target.getMonth()!==parts[1]-1||target.getDate()!==parts[0])throw new Error('invalid calendar date');
         if(ramadanMessage)ramadanMessage.textContent='المتبقي حتى 1 رمضان 1448هـ وفق تقويم أم القرى؛ وقد يختلف بدء الشهر حسب الرؤية.';
         renderCountdown(target);
       }).catch(function(){
