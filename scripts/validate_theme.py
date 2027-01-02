@@ -76,7 +76,7 @@ require(any(section.get("id") == "main" and blog_widgets[0] in list(section) for
         "Blog1 must be inside the main section")
 
 required_sections = ["featured", "sidebar", "adtop", "adsidebar", "adbeforefooter",
-                    "footerone", "footertwo", "footerthree", "sociallinks"]
+                    "footerone", "footertwo", "footerthree", "sociallinks", "navlinks", "footerlinks"]
 for section_id in required_sections:
     require(section_id in section_ids, f"missing expected section: {section_id}")
 
@@ -89,11 +89,29 @@ for marker, label in [
     ("prefers-reduced-motion", "reduced-motion support"),
     (":focus-visible", "visible keyboard focus"),
     ("https://api.aladhan.com/", "HTTPS AlAdhan API endpoint"),
+    ("function requestJson(url)", "fetch availability guard"),
+    ("window.fetch(url)", "guarded fetch call"),
+    ("PageList1", "configurable Blogger page navigation"),
+    ("name='robots'", "page-level robots directives"),
+    ("https://schema.org/WebSite", "Schema.org WebSite microdata"),
+    ("itemprop='name'", "structured site name"),
+    ("href='/sitemap.xml'", "Blogger sitemap discovery link"),
+    ("https://search.google.com/search-console", "Google Search Console shortcut"),
+    ("https://search.google.com/test/rich-results", "Google rich-results testing shortcut"),
+    ("id='main-content'", "skip-navigation target"),
+    ("requestId!==prayerRequestId", "stale prayer-request protection"),
 ]:
     require(marker in source, f"missing {label}")
 
 require("api.aladhan.com/v1/timingsByCity/" in source, "missing dated prayer-times endpoint")
 require("api.aladhan.com/v1/hToG/1-9-1448" in source, "missing Ramadan date conversion endpoint")
+require("payload.code===200" in source, "Ramadan response status must be validated")
+require("invalid calendar date" in source, "Ramadan date must be calendar-validated")
+require("window.clearInterval(intervalId)" in source, "countdown interval must stop at Ramadan")
+require(source.count("if(requestId!==prayerRequestId)return;") == 2,
+        "both stale prayer success and error responses must be ignored")
+require(source.count("@media(max-width:720px)") == 1,
+        "mobile breakpoint rules should be consolidated")
 require("encodeURIComponent(city)" in source, "city parameter must be URL-encoded")
 require("تعذر جلب التاريخ الهجري" in source, "Ramadan API failure message is missing")
 require("تعذر تحميل المواقيت" in source, "prayer API failure message is missing")
