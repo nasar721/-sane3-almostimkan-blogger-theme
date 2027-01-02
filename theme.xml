@@ -11,6 +11,17 @@
   <meta content='#101d35' name='theme-color'/>
   <b:include data='blog' name='all-head-content'/>
   <title><data:blog.pageTitle/></title>
+  <b:if cond='data:blog.pageType == &quot;archive&quot; or data:blog.searchQuery'>
+    <meta content='noindex,follow' name='robots'/>
+  <b:else/>
+    <meta content='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' name='robots'/>
+  </b:if>
+  <b:if cond='data:blog.postImageUrl'>
+    <meta expr:content='data:blog.postImageUrl' property='og:image'/>
+    <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
+  </b:if>
+  <meta content='website' property='og:site_name'/>
+  <link href='https://www.sitemaps.org/schemas/sitemap/0.9' rel='help' title='Sitemap protocol'/>
   <b:if cond='data:blog.metaDescription'>
     <meta expr:content='data:blog.metaDescription' name='description'/>
   </b:if>
@@ -137,15 +148,23 @@ body.item #Blog1 .post-body img,body.static_page #Blog1 .post-body img{max-heigh
 .ad-slot{min-height:80px;margin:16px auto;padding:10px;border:1px dashed #cbd2dc;border-radius:12px;text-align:center;color:var(--muted);font-size:12px}
 .ad-slot:empty{display:none}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:720px){#Blog1 .blog-posts{grid-template-columns:1fr}#Blog1 .blog-pager{flex-wrap:wrap}.footer-links-wrap{justify-items:start}.ramadan-card,.dhikr-card{display:block}.countdown{margin-top:14px}.countdown span{flex:1;min-width:48px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dhikr-actions{margin-top:12px}}
-
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip-link{position:absolute;top:-60px;right:12px;z-index:1000;background:#fff;color:#101d35;padding:10px 14px;border-radius:8px}
+.skip-link:focus{top:12px}
+.seo-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seo-tools a{display:inline-flex;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--navy);font-size:13px}
+.seo-tools a:hover{border-color:var(--gold);background:#fbf7ed}
 @media(max-width:900px){.content-grid{grid-template-columns:minmax(0,1fr) 270px;gap:16px}}
-@media(max-width:720px){.site-wrap{width:calc(100% - 22px)}.header-inner{padding:22px 0;align-items:flex-start}.header-note{display:none}.brand-mark{width:46px;height:46px}.hero{padding:22px 18px;margin-top:16px}.content-grid{grid-template-columns:1fr;margin-top:16px}.sidebar-column{order:2}#footer-widgets{grid-template-columns:1fr}.panel,#Blog1{padding:16px}.nav-inner a{padding:7px 11px}}
+@media(max-width:720px){#Blog1 .blog-posts{grid-template-columns:1fr}#Blog1 .blog-pager{flex-wrap:wrap}.footer-links-wrap{justify-items:start}.ramadan-card,.dhikr-card{display:block}.countdown{margin-top:14px}.countdown span{flex:1;min-width:48px}.prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dhikr-actions{margin-top:12px}.site-wrap{width:calc(100% - 22px)}.header-inner{padding:22px 0;align-items:flex-start}.header-note{display:none}.brand-mark{width:46px;height:46px}.hero{padding:22px 18px;margin-top:16px}.content-grid{grid-template-columns:1fr;margin-top:16px}.sidebar-column{order:2}#footer-widgets{grid-template-columns:1fr}.panel,#Blog1{padding:16px}.nav-inner a{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   ]]></b:skin>
 </head>
 <body>
+  <a class='skip-link' href='#main-content'>تجاوز إلى المحتوى</a>
+  <div class='visually-hidden' itemscope='itemscope' itemtype='https://schema.org/WebSite'>
+    <meta expr:content='data:blog.title' itemprop='name'/>
+    <link expr:href='data:blog.homepageUrl' itemprop='url'/>
+  </div>
   <div class='topline'></div>
   <header class='site-header'>
     <div class='site-wrap header-inner'>
@@ -167,7 +186,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     </nav>
   </header>
 
-  <main class='site-wrap'>
+  <main class='site-wrap' id='main-content'>
     <section class='hero'>
       <h2>أهلاً بك في صانع المستحيل</h2>
       <p>مساحة عربية تجمع التقنية والذكاء الاصطناعي والمعرفة والقصص الملهمة، بمحتوى واضح وأفكار قابلة للتطبيق.</p>
@@ -226,6 +245,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <b:section id='discovery' maxwidgets='4' showaddelement='yes'/>
     </section>
     <b:section id='adbeforefooter' class='ad-slot' maxwidgets='1' showaddelement='yes'/>
+    <section class='panel' aria-labelledby='seo-tools-title'>
+      <h2 class='panel-title' id='seo-tools-title'>أدوات الموقع والفهرسة</h2>
+      <nav class='seo-tools' aria-label='أدوات تحسين الظهور'>
+        <a href='/sitemap.xml' rel='nofollow'>خريطة الموقع Sitemap</a>
+        <a href='/robots.txt' rel='nofollow'>ملف Robots</a>
+        <a href='https://search.google.com/search-console' target='_blank' rel='noopener noreferrer'>Google Search Console</a>
+        <a href='https://search.google.com/test/rich-results' target='_blank' rel='noopener noreferrer'>اختبار النتائج المنسّقة</a>
+        <a href='https://pagespeed.web.dev/' target='_blank' rel='noopener noreferrer'>اختبار السرعة</a>
+      </nav>
+      <p class='tool-status'>أدوات الفحص لا تضمن الفهرسة أو الترتيب؛ يلزم إثبات ملكية الموقع وإرسال Sitemap من Search Console.</p>
+    </section>
     <section id='footer-widgets' aria-label='روابط ومعلومات'>
       <b:section id='footerone' maxwidgets='2' showaddelement='yes'/>
       <b:section id='footertwo' maxwidgets='2' showaddelement='yes'/>
@@ -256,6 +286,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var prayerGrid=document.getElementById('prayer-times');
     var prayerStatus=document.getElementById('prayer-status');
     var prayerNames=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+    var prayerRequestId=0;
     function requestJson(url){
       if(typeof window.fetch!=='function')return Promise.reject(new Error('fetch unavailable'));
       return window.fetch(url).then(function(response){
@@ -267,11 +298,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       if(!prayerGrid||!prayerStatus)return;
       prayerGrid.textContent='جارٍ تحميل المواقيت…';
       prayerStatus.textContent='جارٍ جلب مواقيت الصلاة لمدينة '+city+'…';
+      var requestId=++prayerRequestId;
       var now=new Date();
       var date=[String(now.getDate()).padStart(2,'0'),String(now.getMonth()+1).padStart(2,'0'),now.getFullYear()].join('-');
       var url='https://api.aladhan.com/v1/timingsByCity/'+date+'?city='+encodeURIComponent(city)+'&country=Yemen&method=4';
       requestJson(url).then(function(payload){
         if(!payload||payload.code!==200||!payload.data||!payload.data.timings)throw new Error('data');
+        if(requestId!==prayerRequestId)return;
         var timings=payload.data.timings;
         prayerGrid.textContent='';
         prayerNames.forEach(function(item){
@@ -284,6 +317,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         var readable=payload.data.date&&payload.data.date.readable?payload.data.date.readable:'';
         prayerStatus.textContent='المدينة: '+city+' — '+readable+' — المصدر: AlAdhan';
       }).catch(function(){
+        if(requestId!==prayerRequestId)return;
         prayerGrid.textContent='تعذر تحميل المواقيت حالياً.';
         prayerStatus.textContent='تحقق من الاتصال أو جرّب اسم مدينة آخر. المصدر الخارجي: AlAdhan.';
       });
