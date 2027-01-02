@@ -76,7 +76,7 @@ require(any(section.get("id") == "main" and blog_widgets[0] in list(section) for
         "Blog1 must be inside the main section")
 
 required_sections = ["featured", "sidebar", "adtop", "adsidebar", "adbeforefooter",
-                    "footerone", "footertwo", "footerthree", "sociallinks", "navlinks"]
+                    "footerone", "footertwo", "footerthree", "sociallinks", "navlinks", "footerlinks"]
 for section_id in required_sections:
     require(section_id in section_ids, f"missing expected section: {section_id}")
 
