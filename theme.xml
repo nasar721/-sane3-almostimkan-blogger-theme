@@ -20,7 +20,6 @@
     <meta expr:content='data:blog.postImageUrl' property='og:image'/>
     <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
   </b:if>
-  <meta content='website' property='og:site_name'/>
   <b:if cond='data:blog.metaDescription'>
     <meta expr:content='data:blog.metaDescription' name='description'/>
   </b:if>
