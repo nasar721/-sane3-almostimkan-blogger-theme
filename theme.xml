@@ -21,7 +21,6 @@
     <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
   </b:if>
   <meta content='website' property='og:site_name'/>
-  <link href='https://www.sitemaps.org/schemas/sitemap/0.9' rel='help' title='Sitemap protocol'/>
   <b:if cond='data:blog.metaDescription'>
     <meta expr:content='data:blog.metaDescription' name='description'/>
   </b:if>
