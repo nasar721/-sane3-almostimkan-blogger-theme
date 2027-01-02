@@ -106,7 +106,7 @@ body.item #Blog1 .post-body img,body.static_page #Blog1 .post-body img{max-heigh
 .site-footer{background:var(--navy);color:#e5eaf2;padding:28px 0;margin-top:20px}
 .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
 .footer-brand{font-weight:bold;color:var(--gold-soft)}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.footer-links-wrap{display:grid;gap:12px;justify-items:end}
+.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.footer-links-wrap{display:grid;gap:12px;justify-items:end}.footer-links-wrap .widget,.footer-links-wrap .widget-content{margin:0}.footer-links-wrap .widget-content ul{display:flex;gap:15px;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:13px}
 .copyright{font-size:12px;color:#b8c2d2;margin-top:10px}
 
 /* Ramadan, prayer and ad-area components */
@@ -240,6 +240,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <div class='copyright'>© <data:blog.title/> — جميع الحقوق محفوظة.</div>
       </div>
       <div class='footer-links-wrap'>
+        <b:section id='footerlinks' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='PageList2' locked='false' title='روابط التذييل' type='PageList' version='2' visible='true'/>
+        </b:section>
         <b:section id='sociallinks' class='social-links' maxwidgets='1' showaddelement='yes'/>
       </div>
     </div>
@@ -328,8 +331,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         if(diff<=0){
           countdown.textContent='رمضان مبارك';
           if(ramadanMessage)ramadanMessage.textContent='نسأل الله أن يبلغنا وإياكم رمضان.';
-          if(intervalId!==null)window.clearInterval(intervalId);
-          return;
+          if(intervalId!==null){window.clearInterval(intervalId);intervalId=null;}
+          return false;
         }
         var units=[86400000,3600000,60000,1000];
         var labels=['يوم','ساعة','دقيقة','ثانية'];
@@ -339,8 +342,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           var span=document.createElement('span');var b=document.createElement('b');var small=document.createElement('small');
           b.textContent=String(value);small.textContent=labels[index];span.appendChild(b);span.appendChild(small);countdown.appendChild(span);
         });
+        return true;
       }
-      tick();intervalId=window.setInterval(tick,1000);
+      if(tick())intervalId=window.setInterval(tick,1000);
     }
     function loadRamadanDate(){
       if(!countdown)return;
